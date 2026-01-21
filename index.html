@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Academy - Next-Level Study Dashboard 2026</title>
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg: #0a001f;
+            --glass: rgba(20, 20, 60, 0.25);
+            --blur: blur(16px);
+            --accent: #00f0ff;
+            --accent-glow: #00f0ff33;
+            --text: #e0f7ff;
+            --card: rgba(30, 40, 80, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, #1a0033 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, #001a33 0%, transparent 30%);
+            position: relative;
+        }
+
+        /* Floating Particles */
+        #particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Glassmorphism + Claymorphism Hybrid Cards */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: var(--blur);
+            -webkit-backdrop-filter: var(--blur);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 
+                0 8px 32px rgba(0,0,0,0.4),
+                inset 0 0 20px rgba(0,240,255,0.05);
+            transition: all 0.5s cubic-bezier(0.23,1,0.32,1);
+            transform: translateZ(0);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 
+                0 30px 60px rgba(0,240,255,0.15),
+                inset 0 0 30px rgba(0,240,255,0.1);
+            border-color: var(--accent);
+            
+    box-shadow: 0 30px 60px rgba(0,240,255,0.25), inset 0 0 40px rgba(0,240,255,0.15);
+}
+       
+
+        /* Bento Grid Layout - Very trendy 2025-2026 */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(180px, auto);
+            gap: 24px;
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        .bento-item {
+            grid-column: span 1;
+        }
+
+        .bento-item.large { grid-row: span 2; grid-column: span 2; }
+        .bento-item.medium { grid-row: span 2; }
+        .bento-item.tall { grid-row: span 3; }
+
+        /* Header / Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(10,0,31,0.6);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            header {
+    box-shadow: 0 4px 30px rgba(0, 240, 255, 0.2);
+}
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #00f0ff, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        #hero h1 {
+            font-size: 5.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #00f0ff, #ff00aa, #a78bfa, #00f0ff);
+            background-size: 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientFlow 12s ease infinite;
+        }
+
+        @keyframes streakJump {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+        
+
+        #hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, #00f0ff, #a78bfa);
+            color: #000;
+            padding: 16px 48px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(0,240,255,0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,240,255,0.5);
+        }
+
+        /* Section Titles */
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin: 80px 0 40px;
+            background: linear-gradient(90deg, var(--accent), #ff79cd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .bento-item.large, .bento-item.medium, .bento-item.tall {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            #hero h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particles"></canvas>
+
+    <header>
+        <div class="logo">Nexus Academy</div>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#notes">Notes</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#progress">Progress</a>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <h1>Study Like It's 2026</h1>
+        <p>The most immersive, futuristic learning dashboard — glassmorphism, bento grids, glowing particles & AI-ready vibes to impress anyone.</p>
+        <button class="cta-btn">Enter Learning Matrix</button>
+    </section>
+
+    <section id="dashboard">
+        <h2>Your Learning Universe</h2>
+        <div class="bento-grid">
+
+            <div class="glass-card bento-item large">
+                <h3 style="font-size:2.2rem; margin-bottom:20px;">Today's Focus</h3>
+                <p>Mathematics • Physics • English Literature</p>
+                <!-- <div style="height:180px; background:linear-gradient(45deg,rgba(0,240,255,0.1),rgba(167,139,250,0.1)); border-radius:16px; margin:20px 0; display:flex; align-items:center; justify-content:center;">
+                    Progress Ring (imagine animated SVG here)
+                </div> -->
+                <div id="progressRing" style="width: 180px; height: 180px; margin: 40px auto;">
+    <svg width="180" height="180" viewBox="0 0 180 180">
+        <!-- Background Circle -->
+        <circle cx="90" cy="90" r="80" fill="none" stroke="rgba(0, 240, 255, 0.15)" stroke-width="12" />
+        <!-- Animated Progress Circle -->
+        <circle id="progressCircle" cx="90" cy="90" r="80" fill="none" stroke="url(#progressGradient)" stroke-width="12" 
+                stroke-dasharray="502" stroke-dashoffset="502" transform="rotate(-90 90 90)">
+            <animate attributeName="stroke-dashoffset" from="502" to="0" dur="2s" fill="freeze" />
+        </circle>
+        <!-- Gradient Definition -->
+        <defs>
+            <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00f0ff" />
+                <stop offset="100%" stop-color="#a78bfa" />
+            </linearGradient>
+        </defs>
+    </svg>
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5rem; font-weight: bold; color: var(--accent);">
+        65%
+    </div>
+</div>
+            </div>
+
+            <div class="glass-card bento-item">
+                <h3>Quick Notes</h3>
+                <textarea placeholder="Jot down instant thoughts..." style="width:100%; height:140px; background:transparent; border:none; color:inherit; resize:none; font-size:1.1rem;"></textarea>
+            </div>
+
+            <!-- <div class="glass-card bento-item">
+                <h3>Active Quiz</h3>
+                <p>Quantum Mechanics Basics • 8/10 questions left</p>
+                <button class="cta-btn" style="margin-top:20px; padding:12px 32px; font-size:1rem;">Continue Quiz</button>
+            </div> -->
+            <div class="glass-card bento-item">
+    <h3>Active Quiz</h3>
+    <div id="quizContainer">
+        <h4 id="questionText"></h4>
+        <div id="options"></div>
+        <button id="nextBtn" class="cta-btn" style="margin-top:20px; display:none;">Next</button>
+        <p id="scoreText" style="margin-top:20px;"></p>
+    </div>
+</div>
+
+            <div class="glass-card bento-item medium">
+                <h3>Flashcard Deck</h3>
+                <p>Hover to flip • Biology Chapter 5</p>
+                <div style="height:200px; perspective:1000px; margin:20px 0;">
+                    <div style="position:relative; width:100%; height:100%; transition:transform 0.8s; transform-style:preserve-3d;" onmouseover="this.style.transform='rotateY(180deg)'" onmouseout="this.style.transform='rotateY(0deg)'">
+                        <div style="position:absolute; inset:0; backface-visibility:hidden; background:linear-gradient(135deg,#00f0ff22,#a78bfa22); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
+                            What is mitosis?
+                        </div>
+                        <div style="position:absolute; inset:0; backface-visibility:hidden; transform:rotateY(180deg); background:linear-gradient(135deg,#ff79cd22,#00f0ff22); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">
+                            Cell division process creating two identical daughter cells
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card bento-item">
+                <h3>Streak</h3>
+                <p style="font-size:3rem; font-weight:bold; color:var(--accent);">17</p>
+                <p>days in a row 🔥</p>
+            </div>
+
+            <div class="glass-card bento-item tall">
+                <h3>Weekly Progress</h3>
+                <div style="height:400px; background:rgba(255,255,255,0.03); border-radius:16px; margin:20px 0; display:flex; align-items:center; justify-content:center;">
+                    [Imagine animated chart / graph here]
+                    <canvas id="progressChart" style="height:300px;"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        // Floating particles background - more subtle & modern
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particlesArray = [];
+        const numberOfParticles = 80;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speedX = Math.random() * 0.8 - 0.4;
+                this.speedY = Math.random() * 0.8 - 0.4;
+                this.color = `rgba(0, 240, 255, ${Math.random() * 0.4 + 0.1})`;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particlesArray.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+      <script src="script.js" defer></script>
+</body>
+</html>
